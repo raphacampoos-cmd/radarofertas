@@ -4,7 +4,7 @@ import { CouponHub } from '@/components/coupon/CouponHub'
 import { ALL_COUPONS } from '@/lib/coupons-data'
 
 export const metadata: Metadata = {
-  title: 'Cupões de Desconto e Códigos Promocionais 2026 | RadarOfertas',
+  title: 'Cupões de Desconto e Códigos Promocionais 2026',
   description: 'Lista completa de cupões de desconto e códigos promocionais verificados em Portugal: EarFun, Prozis, Zumub, Gshopper, Alibaba, OutIn, Worten, Fnac. Poupança direta no carrinho.',
   openGraph: {
     title: 'Cupões de Desconto e Códigos Promocionais 2026 | RadarOfertas',

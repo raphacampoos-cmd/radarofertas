@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { ArticleImage } from '@/components/ui/ArticleImage'
 
 export const metadata: Metadata = {
-  title: 'Guias e Dicas de Compras 2026 | RadarOfertas',
+  title: 'Guias e Dicas de Compras 2026',
   description: 'Guias de compra especializados, análises comparativas e dicas algorítmicas para poupar dinheiro em Portugal.',
   openGraph: {
     title: 'Guias e Dicas de Compras | RadarOfertas',
