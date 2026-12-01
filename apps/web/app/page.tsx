@@ -44,7 +44,6 @@ export default async function HomePage({ searchParams }: HomeProps) {
   }
 
   const storeName = store ? (offers[0]?.store.name ?? store) : null
-  const isBlackFridaySeason = new Date() >= new Date('2026-11-01T00:00:00Z')
 
   return (
     <div className="container" style={{ paddingTop: '1.75rem', paddingBottom: '3rem' }}>
@@ -89,7 +88,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
           <span className="radar-beacon-dot" />
           <span style={{ fontWeight: 700, color: '#10b981', fontFamily: 'monospace' }}>SCANNER ONLINE</span>
           <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
-          <span style={{ color: '#94a3b8' }}>{total > 0 ? `${total} ofertas ativas verificadas` : '1.626 ofertas ativas'}</span>
+          <span style={{ color: '#94a3b8' }}>{total > 0 ? `${total} ofertas ativas verificadas` : '1.737 ofertas ativas'}</span>
           <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
           <span style={{ color: '#fb923c', fontWeight: 600 }}>Algoritmo anti-inflação</span>
         </div>
@@ -118,7 +117,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
         {/* Cyber Filter Chips (Acesso Rápido) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
           <Link
-            href="/black-friday"
+            href="/natal"
             className="glass-pill"
             style={{
               padding: '0.4rem 0.85rem',
@@ -134,7 +133,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
               gap: '0.35rem',
             }}
           >
-            <span>🔥 Black Friday 2026</span>
+            <span>🎁 Prendas de Natal 2026</span>
           </Link>
 
           <Link
@@ -174,7 +173,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
           </Link>
 
           <Link
-            href="/categoria/informatica"
+            href="/categoria/gaming"
             className="glass-pill"
             style={{
               padding: '0.4rem 0.85rem',
@@ -188,7 +187,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
               gap: '0.35rem',
             }}
           >
-            <span>⚡ Tecnologia & Gaming</span>
+            <span>🎮 Gaming & Tecnologia</span>
           </Link>
 
           <Link

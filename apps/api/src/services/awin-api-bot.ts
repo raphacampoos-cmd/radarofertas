@@ -170,7 +170,7 @@ export async function runAwinApiBot() {
         status: 'active',
         dealScore: score.toFixed(2),
         source: row.merchant_id === '69428' ? 'impact' : 'awin_api',
-        campaign: 'black-friday,singles-day',
+        campaign: 'natal',
         upvotes: 0,
         downvotes: 0,
       }).returning({ id: offers.id });

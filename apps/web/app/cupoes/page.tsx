@@ -107,7 +107,7 @@ export default function CupoesPage() {
 
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           <Link
-            href="/black-friday"
+            href="/natal"
             className="glass-pill"
             style={{
               padding: '0.35rem 0.8rem',
@@ -123,7 +123,7 @@ export default function CupoesPage() {
               gap: '0.35rem',
             }}
           >
-            <span>🔥 Ver Ofertas Black Friday</span>
+            <span>🎁 Ver Prendas de Natal 2026</span>
           </Link>
           <a
             href="https://t.me/radarofertaspt"

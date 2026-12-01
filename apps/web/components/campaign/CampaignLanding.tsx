@@ -32,7 +32,7 @@ const FEATURED_COUPONS = [
   { store: 'ESR (EU)', code: 'ESRBF15', discount: '15% OFF', desc: 'Capas MagSafe, películas e carregadores sem fios', slug: 'esr' },
   { store: 'LaserPecker', code: 'LPBF10', discount: '10% OFF', desc: 'Gravadores e cortadores laser de alta precisão', slug: 'laserpecker' },
   { store: 'Ottocast', code: 'OTTO15', discount: '15% OFF', desc: 'Adaptadores sem fios CarPlay e Android Auto', slug: 'ottocast' },
-  { store: 'FastestVPN', code: 'BF2026', discount: 'PROMO MAX', desc: 'Segurança e VPN vitalícia com desconto Black Friday', slug: 'fastestvpn' },
+  { store: 'FastestVPN', code: 'BF2026', discount: 'PROMO MAX', desc: 'Segurança e VPN vitalícia com desconto de Natal', slug: 'fastestvpn' },
 ]
 
 export function CampaignLanding({ campaign, offers, trackedStores }: CampaignLandingProps) {
@@ -243,7 +243,7 @@ export function CampaignLanding({ campaign, offers, trackedStores }: CampaignLan
             </div>
             <div>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.02em', margin: 0 }}>
-                Cupões & Códigos Promocionais Black Friday
+                Cupões & Códigos Promocionais — {campaign.name}
               </h2>
               <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0 }}>
                 Clica num cupão para copiar e filtrar as ofertas da respetiva loja.

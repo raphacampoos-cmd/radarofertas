@@ -32,7 +32,7 @@ export async function Header() {
               <strong style={{ color: '#10b981', letterSpacing: '0.04em', fontFamily: 'monospace' }}>RADAR IA 3.0</strong>
             </span>
             <span style={{ color: 'rgba(255,255,255,0.15)' }}>|</span>
-            <span>+1.750 ofertas verificadas · Algoritmo anti-falsas promoções</span>
+            <span>+1.700 ofertas verificadas · Especial Prendas de Natal 2026</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <Link
@@ -229,7 +229,7 @@ export async function Header() {
                 ⭐ Destaques
               </Link>
 
-              <Link href="/black-friday" style={{
+              <Link href="/natal" style={{
                 padding: '0.3rem 0.75rem',
                 borderRadius: '9999px',
                 textDecoration: 'none',
@@ -240,7 +240,7 @@ export async function Header() {
                 color: '#f87171',
                 whiteSpace: 'nowrap',
               }}>
-                🔥 Black Friday
+                🎁 Natal 2026
               </Link>
 
               <Link href="/cupoes" style={{
