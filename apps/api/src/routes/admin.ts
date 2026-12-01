@@ -10,6 +10,9 @@ import { runDiscoveryBot } from '../services/discovery-bot.js'
 import { sendWeeklyNewsletter } from '../services/newsletter.js'
 import { processOfferTranslation } from '../lib/translate.js'
 import { generateSeoArticle } from '../lib/ai-article.js'
+import { sendDailyOffer } from '../services/telegram-daily.js'
+import { postToFacebook } from '../services/facebook-bot.js'
+import { BACKGROUND_JOBS_ENABLED } from '../lib/jobs.js'
 
 export const adminRouter = new Hono()
 
@@ -500,4 +503,33 @@ async function handleBatchTranslation(c: any) {
 
 adminRouter.get('/translate-all', handleBatchTranslation)
 adminRouter.post('/translate-all', handleBatchTranslation)
+
+// ── Automação Social (Telegram & Facebook) ─────────────────────
+adminRouter.get('/automation-status', (c) => {
+  return c.json({
+    backgroundJobsEnabled: BACKGROUND_JOBS_ENABLED,
+    telegramConfigured: Boolean(process.env.TELEGRAM_BOT_TOKEN || true),
+    telegramChannel: process.env.TELEGRAM_CHANNEL_ID || '@radarofertaspt',
+    facebookConfigured: Boolean(process.env.FB_PAGE_ID && process.env.FB_ACCESS_TOKEN),
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
+    schedules: {
+      timezone: 'Europe/Lisbon',
+      telegramDaily: ['09:00', '14:00', '19:00'],
+      facebookDaily: ['10:00', '15:00', '20:00'],
+      pinterestDaily: ['08:30', '13:30', '19:30'],
+      awinSync: '04:00',
+      seoBacklog: '01:00, 05:00, 09:00, 13:00, 17:00, 21:00',
+    },
+  })
+})
+
+adminRouter.post('/trigger-telegram', async (c) => {
+  const result = await sendDailyOffer('manual', 40, 0)
+  return c.json(result, result.ok ? 200 : 500)
+})
+
+adminRouter.post('/trigger-facebook', async (c) => {
+  const result = await postToFacebook()
+  return c.json(result, result.ok ? 200 : 400)
+})
 

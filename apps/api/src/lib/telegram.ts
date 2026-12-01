@@ -80,7 +80,11 @@ export async function sendTelegramAlert(offer: {
  * Envia texto já formatado directamente para o canal — sem reformatar.
  * Usado pelo telegram-daily para controlar totalmente o copy da mensagem.
  */
-export async function sendRawTelegram(text: string, imageUrl?: string) {
+export async function sendRawTelegram(
+  text: string,
+  imageUrl?: string,
+  parseMode: 'Markdown' | 'HTML' = 'Markdown'
+): Promise<boolean> {
   const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '8889237428:AAHE1qahwf3OkCZ9KHxXTVNkOoYSe7IDXpI'
   const CHAT = process.env.TELEGRAM_CHANNEL_ID || '@radarofertaspt'
 
@@ -88,27 +92,37 @@ export async function sendRawTelegram(text: string, imageUrl?: string) {
     fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHAT, parse_mode: 'Markdown', ...body }),
+      body: JSON.stringify({ chat_id: CHAT, ...body }),
     })
 
   try {
     let res: Response
     if (imageUrl) {
-      res = await post('sendPhoto', { photo: imageUrl, caption: text })
+      res = await post('sendPhoto', { photo: imageUrl, caption: text, parse_mode: parseMode })
       if (!res.ok) {
-        console.warn('Telegram: imagem falhou, a enviar só texto.')
-        res = await post('sendMessage', { text })
+        console.warn('Telegram: sendPhoto falhou, a tentar sendMessage...', await res.text())
+        res = await post('sendMessage', { text, parse_mode: parseMode })
       }
     } else {
-      res = await post('sendMessage', { text })
+      res = await post('sendMessage', { text, parse_mode: parseMode })
+    }
+
+    if (!res.ok) {
+      const errText = await res.text()
+      console.warn('Telegram: sendMessage com parse_mode falhou, a tentar texto simples...', errText)
+      const plainText = text.replace(/<[^>]+>/g, '')
+      res = await post('sendMessage', { text: plainText })
     }
 
     if (res.ok) {
       console.log('✅ Mensagem enviada para o Telegram.')
+      return true
     } else {
       console.error('❌ Telegram error:', await res.text())
+      return false
     }
   } catch (err) {
     console.error('Erro sendRawTelegram:', err)
+    return false
   }
 }
